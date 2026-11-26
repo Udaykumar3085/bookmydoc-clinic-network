@@ -1,0 +1,56 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+auth.json
+
+# PHP and Laravel dependencies
+/vendor/
+/backend/vendor/
+/backend/storage/*.key
+/backend/public/storage
+/backend/public/build
+/backend/public/hot
+
+# Node.js dependencies and build files
+node_modules/
+dist/
+coverage/
+.npm/
+
+# Local databases and backups
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sql.gz
+*.bak
+
+# Python virtual environments and cache
+.venv/
+.venv-docs/
+venv/
+__pycache__/
+*.pyc
+
+# Company-provided reference materials
+/docs/reference/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.cache
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Testing artifacts
+.phpunit.result.cache
+.phpunit.cache/
