@@ -54,3 +54,6 @@ Desktop.ini
 # Testing artifacts
 .phpunit.result.cache
 .phpunit.cache/
+
+# Internal project documentation
+/docs/
