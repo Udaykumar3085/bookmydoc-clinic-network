@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
     HeartPulse,
@@ -37,7 +37,7 @@ const navigation = {
     admin: [
         { label: 'Dashboard', path: '/admin/dashboard', icon: LayoutDashboard },
         { label: 'Manage clinics', path: '/admin/clinics', icon: Building2 },
-        { label: 'Manage doctors', icon: Stethoscope },
+        { label: 'Manage doctors', path: '/admin/doctors', icon: Stethoscope },
         { label: 'Manage patients', icon: Users },
         { label: 'Appointments', icon: CalendarDays },
         { label: 'Reports', icon: BarChart3 },

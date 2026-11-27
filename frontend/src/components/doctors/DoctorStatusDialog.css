@@ -1,0 +1,176 @@
+.doctor-status-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(480px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 28px;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    background: #ffffff;
+    color: #334155;
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.22);
+    overflow-y: auto;
+}
+
+.doctor-status-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+.doctor-status-dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.doctor-status-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 15px;
+}
+
+.doctor-status-symbol.warning {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.doctor-status-symbol.positive {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.doctor-status-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.doctor-status-dialog h2 {
+    margin: 0 0 12px;
+    color: #0f172a;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.doctor-status-dialog p {
+    margin: 0 0 20px;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.doctor-status-information {
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.doctor-status-information strong {
+    color: #0f172a;
+}
+
+.doctor-status-information ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    list-style: disc;
+}
+
+.doctor-status-information li {
+    margin-bottom: 5px;
+}
+
+.doctor-status-error {
+    margin-top: 16px;
+    padding: 12px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+.doctor-status-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.doctor-status-cancel,
+.doctor-status-confirm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 11px 17px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.doctor-status-cancel {
+    border-color: #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+}
+
+.doctor-status-confirm.danger {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.doctor-status-confirm.positive {
+    background: #0f766e;
+    color: #ffffff;
+}
+
+.doctor-status-confirm.danger:hover:not(:disabled) {
+    background: #b91c1c;
+}
+
+.doctor-status-confirm.positive:hover:not(:disabled) {
+    background: #115e59;
+}
+
+.doctor-status-cancel:hover:not(:disabled) {
+    background: #f1f5f9;
+}
+
+.doctor-status-dialog button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.doctor-status-dialog button:focus-visible {
+    outline: 3px solid #5eead4;
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    .doctor-status-dialog {
+        padding: 20px;
+    }
+
+    .doctor-status-dialog-footer button {
+        flex: 1;
+    }
+}

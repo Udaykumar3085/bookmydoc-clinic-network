@@ -1,5 +1,7 @@
-﻿import ClinicsPage from './pages/public/ClinicsPage';
+import DoctorsPage from './pages/public/DoctorsPage';
+import ClinicsPage from './pages/public/ClinicsPage';
 import AdminClinicsPage from './pages/admin/AdminClinicsPage';
+import AdminDoctorsPage from './pages/admin/AdminDoctorsPage';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import DoctorDashboard from './pages/doctor/DoctorDashboard';
 import {
@@ -57,10 +59,7 @@ export default function App() {
                 <Route element={<PublicLayout />}>
                     <Route path="/" element={<HomePage />} />
 
-                    <Route
-                        path="/doctors"
-                        element={<ComingSoon title="Find doctors" />}
-                    />
+                    <Route path="/doctors" element={<DoctorsPage />} />
 
                     <Route
                         path="/clinics"
@@ -122,6 +121,15 @@ export default function App() {
                 element={
                     <ProtectedRoute allowedRoles={['admin']}>
                         <AdminClinicsPage />
+                    </ProtectedRoute>
+                }
+            />
+
+                <Route
+                path="/admin/doctors"
+                element={
+                    <ProtectedRoute allowedRoles={['admin']}>
+                        <AdminDoctorsPage />
                     </ProtectedRoute>
                 }
             />

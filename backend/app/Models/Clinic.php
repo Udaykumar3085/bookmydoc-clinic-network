@@ -40,4 +40,22 @@ class Clinic extends Model
     ): Builder {
         return $query->where('city', $city);
     }
+
+    public function doctors(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(
+            Doctor::class,
+            'clinic_doctor'
+        )
+            ->withPivot('id', 'is_active')
+            ->withTimestamps();
+    }
+
+    public function activeDoctors(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->doctors()
+            ->wherePivot('is_active', true)
+            ->where('doctors.is_active', true);
+    }
+
 }

@@ -57,4 +57,10 @@ class User extends Authenticatable
     {
         return $this->hasRole(self::ROLE_ADMIN);
     }
+
+    public function doctor(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(Doctor::class);
+    }
+
 }

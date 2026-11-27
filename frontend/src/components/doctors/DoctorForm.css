@@ -1,0 +1,374 @@
+.doctor-form-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(760px, calc(100% - 32px));
+    max-height: calc(100dvh - 48px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    background: #ffffff;
+    color: #334155;
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.22);
+    overflow: auto;
+}
+
+.doctor-form-dialog[open] {
+    display: flex;
+    flex-direction: column;
+    animation: doctor-dialog-enter 0.2s ease-out;
+}
+
+.doctor-form-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+@keyframes doctor-dialog-enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Modal header */
+
+.doctor-form-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px 28px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #ffffff;
+}
+
+.doctor-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.doctor-form-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    background: #ccfbf1;
+    color: #0f766e;
+}
+
+.doctor-form-heading h2 {
+    margin: 0 0 6px;
+    color: #0f172a;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.doctor-form-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.doctor-form-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.doctor-form-close:hover:not(:disabled) {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Form body */
+
+.doctor-form-dialog form {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.doctor-form-body {
+    padding: 24px 28px;
+    overflow-y: auto;
+}
+
+.doctor-form-body fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.doctor-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.doctor-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.doctor-form-field label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.doctor-required {
+    color: #dc2626;
+}
+
+.doctor-form-field input,
+.doctor-form-field textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #0f172a;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.doctor-form-field input {
+    min-height: 45px;
+}
+
+.doctor-form-field textarea {
+    min-height: 105px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.doctor-form-field input::placeholder,
+.doctor-form-field textarea::placeholder {
+    color: #64748b;
+}
+
+.doctor-form-field input:focus,
+.doctor-form-field textarea:focus {
+    border-color: #0d9488;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px #ccfbf1;
+}
+
+.doctor-form-field input[aria-invalid="true"],
+.doctor-form-field textarea[aria-invalid="true"] {
+    border-color: #dc2626;
+    background: #fff7f7;
+}
+
+.doctor-form-field small {
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.doctor-bio-field {
+    margin-top: 22px;
+}
+
+/* Active profile option */
+
+.doctor-active-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 22px;
+    padding: 16px;
+    border: 1px solid #99f6e4;
+    border-radius: 10px;
+    background: #f0fdfa;
+    cursor: pointer;
+}
+
+.doctor-active-option input {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+    accent-color: #0f766e;
+    cursor: pointer;
+}
+
+.doctor-active-option strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #0f766e;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.doctor-active-option small {
+    display: block;
+    color: #475569;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Validation messages */
+
+.doctor-form-error {
+    margin-bottom: 20px;
+    padding: 12px 15px;
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.doctor-form-dialog .doctor-field-error {
+    display: block;
+    color: #b91c1c;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Modal footer */
+
+.doctor-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+    gap: 12px;
+    padding: 18px 28px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.doctor-form-cancel,
+.doctor-form-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 11px 20px;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.doctor-form-cancel {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+}
+
+.doctor-form-cancel:hover:not(:disabled) {
+    background: #f1f5f9;
+}
+
+.doctor-form-submit {
+    border: 1px solid #0f766e;
+    background: #0f766e;
+    color: #ffffff;
+}
+
+.doctor-form-submit:hover:not(:disabled) {
+    background: #115e59;
+    border-color: #115e59;
+}
+
+.doctor-form-dialog button:disabled,
+.doctor-form-dialog fieldset:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.doctor-form-dialog button:focus-visible,
+.doctor-form-dialog input[type="checkbox"]:focus-visible {
+    outline: 3px solid #5eead4;
+    outline-offset: 3px;
+}
+
+/* Mobile responsive layout */
+
+@media (max-width: 600px) {
+    .doctor-form-dialog {
+        width: calc(100% - 20px);
+        max-height: calc(100dvh - 24px);
+        border-radius: 14px;
+    }
+
+    .doctor-form-header {
+        padding: 18px;
+    }
+
+    .doctor-form-heading {
+        gap: 10px;
+    }
+
+    .doctor-form-heading h2 {
+        font-size: 19px;
+    }
+
+    .doctor-form-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .doctor-form-body {
+        padding: 18px;
+    }
+
+    .doctor-form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .doctor-form-footer {
+        padding: 16px 18px;
+    }
+
+    .doctor-form-cancel,
+    .doctor-form-submit {
+        flex: 1;
+        padding: 11px 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .doctor-form-dialog[open] {
+        animation: none;
+    }
+
+    .doctor-form-dialog * {
+        transition: none;
+    }
+}

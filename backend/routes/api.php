@@ -98,3 +98,91 @@ Route::prefix('v1')->group(function () {
                 ->name('api.v1.admin.clinics.deactivate');
         });
 });
+
+// Doctor Management APIs
+Route::prefix('v1')->group(function () {
+
+    // Public doctor directory
+    Route::middleware('throttle:60,1')->group(function () {
+
+        Route::get('/doctors', [
+            \App\Http\Controllers\Api\V1\DoctorController::class,
+            'index'
+        ]);
+
+        Route::get('/doctors/{doctor}', [
+            \App\Http\Controllers\Api\V1\DoctorController::class,
+            'show'
+        ])->whereNumber('doctor');
+
+    });
+
+    // Administrator doctor management
+    Route::prefix('admin')
+        ->middleware(['auth:sanctum', 'role:admin', 'throttle:60,1'])
+        ->group(function () {
+
+            Route::get('/doctors', [
+                \App\Http\Controllers\Api\V1\DoctorController::class,
+                'adminIndex'
+            ]);
+
+            Route::get('/doctors/{doctor}', [
+                \App\Http\Controllers\Api\V1\DoctorController::class,
+                'adminShow'
+            ])->whereNumber('doctor');
+
+            Route::post('/doctors', [
+                \App\Http\Controllers\Api\V1\DoctorController::class,
+                'store'
+            ]);
+
+            Route::patch('/doctors/{doctor}', [
+                \App\Http\Controllers\Api\V1\DoctorController::class,
+                'update'
+            ])->whereNumber('doctor');
+
+            Route::patch('/doctors/{doctor}/deactivate', [
+                \App\Http\Controllers\Api\V1\DoctorController::class,
+                'deactivate'
+            ])->whereNumber('doctor');
+
+            Route::put('/doctors/{doctor}/clinics', [
+                \App\Http\Controllers\Api\V1\DoctorController::class,
+                'assignClinics'
+            ])->whereNumber('doctor');
+
+            Route::patch('/doctors/{doctor}/account', [
+                \App\Http\Controllers\Api\V1\DoctorController::class,
+                'linkAccount'
+            ])->whereNumber('doctor');
+
+        });
+
+});
+
+
+// Doctor Account Management APIs
+
+Route::prefix('v1/admin')
+    ->middleware(['auth:sanctum', 'role:admin', 'throttle:60,1'])
+    ->group(function () {
+
+        Route::get(
+            '/doctor-accounts',
+            [
+                \App\Http\Controllers\Api\V1\DoctorAccountController::class,
+                'index'
+            ]
+        )->name('admin.doctor-accounts.index');
+
+        Route::post(
+            '/doctor-accounts',
+            [
+                \App\Http\Controllers\Api\V1\DoctorAccountController::class,
+                'store'
+            ]
+        )->middleware('throttle:10,1,doctor-account-create:')
+         ->name('admin.doctor-accounts.store');
+
+    });
