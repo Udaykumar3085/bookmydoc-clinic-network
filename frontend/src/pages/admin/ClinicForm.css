@@ -1,0 +1,258 @@
+﻿.clinic-form-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(760px, calc(100% - 32px));
+    max-height: calc(100dvh - 40px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.25);
+    overflow: auto;
+}
+
+.clinic-form-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+}
+
+.clinic-form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px 28px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.clinic-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.clinic-form-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #ccfbf1;
+    color: #0f766e;
+}
+
+.clinic-form-heading h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.clinic-form-heading p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.clinic-form-close {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.clinic-form-close:hover:not(:disabled) {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.clinic-form-body {
+    padding: 24px 28px;
+}
+
+.clinic-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.clinic-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.clinic-form-field > label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.clinic-form-field > label span {
+    color: #dc2626;
+}
+
+.clinic-form-field > input,
+.clinic-form-field > textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 14px;
+    transition: border-color 150ms ease,
+                box-shadow 150ms ease;
+}
+
+.clinic-form-field > textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.clinic-form-field > input::placeholder,
+.clinic-form-field > textarea::placeholder {
+    color: #64748b;
+}
+
+.clinic-form-field > input:focus,
+.clinic-form-field > textarea:focus {
+    outline: none;
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.13);
+}
+
+.clinic-form-field > input[aria-invalid='true'],
+.clinic-form-field > textarea[aria-invalid='true'] {
+    border-color: #dc2626;
+    background: #fffafa;
+}
+
+.clinic-form-field input:disabled,
+.clinic-form-field textarea:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.clinic-form-full {
+    grid-column: 1 / -1;
+}
+
+.clinic-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #f8fafc;
+    cursor: pointer;
+}
+
+.clinic-checkbox input {
+    width: 17px;
+    height: 17px;
+    accent-color: #0f766e;
+}
+
+.clinic-field-error {
+    color: #b91c1c;
+    font-size: 12px;
+}
+
+.clinic-form-error {
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+.clinic-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 20px 28px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.clinic-form-footer button[type='submit'] svg {
+    animation: clinic-spin 1s linear infinite;
+}
+
+.clinic-success-message {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 18px;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    background: #f0fdf4;
+    color: #166534;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.clinic-success-message button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #166534;
+}
+
+.clinic-success-message button:hover {
+    background: #dcfce7;
+}
+
+@media (max-width: 600px) {
+    .clinic-form-dialog {
+        width: calc(100% - 20px);
+        max-height: calc(100dvh - 24px);
+        border-radius: 14px;
+    }
+
+    .clinic-form-header,
+    .clinic-form-body,
+    .clinic-form-footer {
+        padding: 18px;
+    }
+
+    .clinic-form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .clinic-form-heading h2 {
+        font-size: 19px;
+    }
+
+    .clinic-form-footer button {
+        flex: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .clinic-form-dialog * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

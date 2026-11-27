@@ -1,4 +1,5 @@
-﻿import { useState } from "react";
+﻿import useAuth from '../../hooks/useAuth';
+import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { HeartPulse, CalendarDays, Menu, X } from "lucide-react";
 import "./Navbar.css";
@@ -12,6 +13,15 @@ const navigation = [
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { isAuthenticated, role } = useAuth();
+
+  const dashboardPaths = {
+    patient: "/patient/dashboard",
+    doctor: "/doctor/dashboard",
+    admin: "/admin/dashboard",
+  };
+
+  const dashboardPath = dashboardPaths[role] || "/";
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -70,22 +80,34 @@ export default function Navbar() {
           </div>
 
           <div className="navbar__actions">
-            <Link
-              to="/login"
-              className="btn btn--outline btn--md"
-              onClick={closeMenu}
-            >
-              Login
-            </Link>
+            {isAuthenticated ? (
+              <Link
+                to={dashboardPath}
+                className="btn btn--primary btn--md"
+                onClick={closeMenu}
+              >
+                My Dashboard
+              </Link>
+            ) : (
+              <Link
+                to="/login"
+                className="btn btn--outline btn--md"
+                onClick={closeMenu}
+              >
+                Login
+              </Link>
+            )}
 
-            <Link
-              to="/appointments/book"
-              className="btn btn--primary btn--md"
-              onClick={closeMenu}
-            >
-              <CalendarDays size={18} aria-hidden="true" />
-              Book appointment
-            </Link>
+            {(!isAuthenticated || role === "patient") && (
+              <Link
+                to="/appointments/book"
+                className="btn btn--primary btn--md"
+                onClick={closeMenu}
+              >
+                <CalendarDays size={18} aria-hidden="true" />
+                Book appointment
+              </Link>
+            )}
           </div>
         </nav>
 

@@ -1,0 +1,135 @@
+﻿.clinic-status-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(480px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 28px;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.25);
+    overflow: auto;
+}
+
+.clinic-status-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+}
+
+.clinic-status-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.clinic-confirm-icon {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+}
+
+.clinic-confirm-icon.warning {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.clinic-confirm-icon.positive {
+    background: #ccfbf1;
+    color: #0f766e;
+}
+
+.clinic-status-dialog h2 {
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.clinic-status-dialog > p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.clinic-confirm-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 22px 0;
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+.clinic-confirm-details strong {
+    color: #0f172a;
+    font-size: 15px;
+}
+
+.clinic-confirm-details span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.clinic-confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.clinic-confirm-spinner {
+    animation: clinic-spin 1s linear infinite;
+}
+
+.clinic-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.clinic-action--deactivate {
+    color: #b91c1c;
+}
+
+.clinic-action--deactivate:hover:not(:disabled) {
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+.clinic-action--reactivate {
+    color: #15803d;
+}
+
+.clinic-action--reactivate:hover:not(:disabled) {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+@media (max-width: 480px) {
+    .clinic-status-dialog {
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    .clinic-confirm-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .clinic-confirm-actions button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .clinic-confirm-spinner {
+        animation: none;
+    }
+}
