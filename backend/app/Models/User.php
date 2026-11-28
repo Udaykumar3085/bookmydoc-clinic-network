@@ -63,4 +63,12 @@ class User extends Authenticatable
         return $this->hasOne(Doctor::class);
     }
 
+    /**
+     * The patient profile associated with this account.
+     */
+    public function patient(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(Patient::class);
+    }
+
 }
