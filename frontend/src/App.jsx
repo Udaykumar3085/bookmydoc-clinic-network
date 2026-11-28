@@ -2,6 +2,7 @@ import DoctorsPage from './pages/public/DoctorsPage';
 import ClinicsPage from './pages/public/ClinicsPage';
 import AdminClinicsPage from './pages/admin/AdminClinicsPage';
 import AdminDoctorsPage from './pages/admin/AdminDoctorsPage';
+import AdminSchedulesPage from './pages/admin/AdminSchedulesPage';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import DoctorDashboard from './pages/doctor/DoctorDashboard';
 import {
@@ -133,7 +134,16 @@ export default function App() {
                     </ProtectedRoute>
                 }
             />
-</Routes>
+            <Route
+                path="/admin/schedules"
+                element={
+                    <ProtectedRoute allowedRoles={['admin']}>
+                        <AdminSchedulesPage />
+                    </ProtectedRoute>
+                }
+            />
+
+        </Routes>
         </BrowserRouter>
     );
 }

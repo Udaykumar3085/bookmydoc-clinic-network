@@ -1,0 +1,253 @@
+/* BookMyDoc - Appointment Slot Management */
+
+.appointment-slots-panel {
+    margin-top: 4px;
+}
+
+.appointment-slot-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding: 0 24px 24px;
+}
+
+.appointment-slot-stat {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+.appointment-slot-stat.available {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #15803d;
+}
+
+.appointment-slot-stat.booked {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1d4ed8;
+}
+
+.appointment-slot-stat.blocked {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #b91c1c;
+}
+
+.appointment-slot-stat > svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+}
+
+.appointment-slot-stat > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.appointment-slot-stat span {
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.appointment-slot-stat strong {
+    font-size: 28px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.appointment-slot-stat small {
+    color: #64748b;
+    font-size: 11px;
+}
+
+/* Filters */
+
+.appointment-slot-filters input[type="date"] {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.appointment-slot-filters .appointment-upcoming-filter {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 9px;
+    min-height: 42px;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.appointment-upcoming-filter input {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    accent-color: #0f766e;
+    cursor: pointer;
+}
+
+.appointment-slot-filters input:focus-visible {
+    outline: 3px solid rgba(13, 148, 136, 0.3);
+    outline-offset: 3px;
+}
+
+/* Appointment slot table */
+
+.appointment-slots-table {
+    min-width: 980px;
+}
+
+.appointment-slot-time {
+    color: #0f766e;
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.appointment-slots-table .appointment-block-reason {
+    max-width: 220px;
+    color: #b91c1c;
+    overflow-wrap: anywhere;
+}
+
+.appointment-slot-protected {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.appointment-slot-protected > svg {
+    flex-shrink: 0;
+    color: #2563eb;
+}
+
+.appointment-slots-table .scheduling-button {
+    min-height: 35px;
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+/* Slot action dialog */
+
+.slot-action-dialog {
+    width: min(580px, calc(100% - 32px));
+}
+
+.slot-action-dialog .schedule-form-body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.slot-action-dialog label textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 110px;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+.slot-action-dialog textarea:focus {
+    outline: none;
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+.slot-action-dialog textarea:disabled {
+    background: #f8fafc;
+    cursor: not-allowed;
+}
+
+.slot-action-character-count {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 400;
+    text-align: right;
+}
+
+.slot-action-existing-reason {
+    padding: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.slot-action-existing-reason strong {
+    display: block;
+    margin-bottom: 7px;
+    color: #475569;
+    font-size: 12px;
+}
+
+.slot-action-existing-reason p {
+    margin: 0;
+    color: #334155;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.slot-action-dialog .schedule-deactivate-warning,
+.slot-action-dialog .schedule-deactivate-protection {
+    margin-top: 0;
+}
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+    .appointment-slot-stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 0 16px 18px;
+    }
+
+    .appointment-slot-stat {
+        align-items: center;
+        padding: 14px;
+    }
+
+    .appointment-slot-stat strong {
+        font-size: 24px;
+    }
+
+    .appointment-slot-filters .appointment-upcoming-filter {
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .slot-action-dialog {
+        width: calc(100% - 20px);
+    }
+
+    .slot-action-dialog label textarea {
+        font-size: 16px;
+    }
+}

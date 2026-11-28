@@ -38,6 +38,7 @@ const navigation = {
         { label: 'Dashboard', path: '/admin/dashboard', icon: LayoutDashboard },
         { label: 'Manage clinics', path: '/admin/clinics', icon: Building2 },
         { label: 'Manage doctors', path: '/admin/doctors', icon: Stethoscope },
+        { label: 'Doctor scheduling', path: '/admin/schedules', icon: CalendarDays },
         { label: 'Manage patients', icon: Users },
         { label: 'Appointments', icon: CalendarDays },
         { label: 'Reports', icon: BarChart3 },

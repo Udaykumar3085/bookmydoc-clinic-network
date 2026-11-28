@@ -58,4 +58,19 @@ class Clinic extends Model
             ->where('doctors.is_active', true);
     }
 
+
+    public function schedules(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(DoctorSchedule::class);
+    }
+
+    public function activeSchedules(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->schedules()->where('doctor_schedules.is_active', true);
+    }
+
+    public function appointmentSlots(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(AppointmentSlot::class);
+    }
 }

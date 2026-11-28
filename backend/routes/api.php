@@ -186,3 +186,67 @@ Route::prefix('v1/admin')
          ->name('admin.doctor-accounts.store');
 
     });
+
+
+// Doctor scheduling and appointment slot management.
+Route::prefix('v1/admin')
+    ->middleware(['auth:sanctum', 'role:admin', 'throttle:60,1'])
+    ->group(function () {
+
+        Route::get(
+            '/schedules',
+            [\App\Http\Controllers\Api\V1\DoctorScheduleController::class, 'index']
+        )->name('admin.schedules.index');
+
+        Route::post(
+            '/schedules',
+            [\App\Http\Controllers\Api\V1\DoctorScheduleController::class, 'store']
+        )->name('admin.schedules.store');
+
+        Route::get(
+            '/schedules/{schedule}',
+            [\App\Http\Controllers\Api\V1\DoctorScheduleController::class, 'show']
+        )->whereNumber('schedule')
+         ->name('admin.schedules.show');
+
+        Route::patch(
+            '/schedules/{schedule}/deactivate',
+            [\App\Http\Controllers\Api\V1\DoctorScheduleController::class, 'deactivate']
+        )->whereNumber('schedule')
+         ->name('admin.schedules.deactivate');
+
+        Route::post(
+            '/schedules/{schedule}/generate-slots',
+            [\App\Http\Controllers\Api\V1\DoctorScheduleController::class, 'generateSlots']
+        )->whereNumber('schedule')
+         ->middleware('throttle:10,1,schedule-generation:')
+         ->name('admin.schedules.generate-slots');
+
+        Route::get(
+            '/appointment-slots',
+            [\App\Http\Controllers\Api\V1\AppointmentSlotController::class, 'index']
+        )->name('admin.appointment-slots.index');
+
+        Route::patch(
+            '/appointment-slots/{slot}/block',
+            [\App\Http\Controllers\Api\V1\AppointmentSlotController::class, 'block']
+        )->whereNumber('slot')
+         ->name('admin.appointment-slots.block');
+
+        Route::patch(
+            '/appointment-slots/{slot}/unblock',
+            [\App\Http\Controllers\Api\V1\AppointmentSlotController::class, 'unblock']
+        )->whereNumber('slot')
+         ->name('admin.appointment-slots.unblock');
+    });
+
+// Public doctor appointment availability.
+Route::prefix('v1')
+    ->middleware('throttle:60,1')
+    ->group(function () {
+        Route::get(
+            '/doctors/{doctor}/slots',
+            [\App\Http\Controllers\Api\V1\AppointmentSlotController::class, 'publicIndex']
+        )->whereNumber('doctor')
+         ->name('public.doctors.slots');
+    });
