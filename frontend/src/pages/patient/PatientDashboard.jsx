@@ -112,6 +112,16 @@ export default function PatientDashboard() {
                     You are signed in to your BookMyDoc patient
                     workspace.
                 </p>
+
+                <div style={{ marginTop: '20px' }}>
+                    <Link
+                        to="/patient/profile"
+                        className="btn btn--primary btn--md"
+                    >
+                        Manage my profile
+                        <ArrowRight size={18} aria-hidden="true" />
+                    </Link>
+                </div>
             </section>
         </DashboardLayout>
     );

@@ -19,6 +19,7 @@ import HomePage from './pages/public/HomePage';
 import LoginPage from './pages/auth/LoginPage';
 import RegisterPage from './pages/auth/RegisterPage';
 import PatientDashboard from './pages/patient/PatientDashboard';
+import PatientProfilePage from './pages/patient/PatientProfilePage';
 import ProtectedRoute from './routes/ProtectedRoute';
 
 function PublicLayout() {
@@ -93,7 +94,15 @@ export default function App() {
                     />
                 </Route>
 
-                <Route
+                                <Route
+                    path="/patient/profile"
+                    element={
+                        <ProtectedRoute allowedRoles={['patient']}>
+                            <PatientProfilePage />
+                        </ProtectedRoute>
+                    }
+                />
+<Route
                     path="/patient/dashboard"
                     element={
                         <ProtectedRoute allowedRoles={['patient']}>

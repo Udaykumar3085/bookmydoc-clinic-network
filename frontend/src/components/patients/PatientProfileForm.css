@@ -1,0 +1,240 @@
+.patient-form {
+    padding: clamp(20px, 3vw, 32px);
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+}
+
+.patient-form__heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.patient-form__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    color: #0f766e;
+    background: #f0fdfa;
+    border-radius: 14px;
+}
+
+.patient-form__heading h2 {
+    margin: 0 0 6px;
+    color: #0f172a;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.patient-form__heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.patient-form__fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.patient-form__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.patient-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.patient-form__field--full {
+    grid-column: 1 / -1;
+}
+
+.patient-form__field label {
+    color: #334155;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.patient-form__field label span {
+    color: #dc2626;
+}
+
+.patient-form__field input,
+.patient-form__field select,
+.patient-form__field textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #0f172a;
+    font: inherit;
+    font-size: 0.95rem;
+    transition:
+        border-color 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.patient-form__field input,
+.patient-form__field select {
+    min-height: 46px;
+}
+
+.patient-form__field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.patient-form__field input::placeholder,
+.patient-form__field textarea::placeholder {
+    color: #64748b;
+}
+
+.patient-form__field input:hover,
+.patient-form__field select:hover,
+.patient-form__field textarea:hover {
+    border-color: #94a3b8;
+}
+
+.patient-form__field input:focus,
+.patient-form__field select:focus,
+.patient-form__field textarea:focus {
+    outline: none;
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.13);
+}
+
+.patient-form__field [aria-invalid="true"] {
+    border-color: #dc2626;
+}
+
+.patient-form__field [aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.patient-form__field input:disabled,
+.patient-form__field select:disabled,
+.patient-form__field textarea:disabled {
+    background: #f1f5f9;
+    cursor: not-allowed;
+}
+
+.patient-form__error {
+    color: #b91c1c;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.patient-form__counter {
+    align-self: flex-end;
+    color: #64748b;
+    font-size: 0.75rem;
+}
+
+.patient-form__notice {
+    margin-top: 24px;
+    padding: 14px 16px;
+    border: 1px solid #ccfbf1;
+    border-radius: 10px;
+    background: #f0fdfa;
+    color: #115e59;
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+.patient-form__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 24px;
+    margin-top: 24px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.patient-form__actions button {
+    min-height: 44px;
+}
+
+.patient-form__actions button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.patient-form__spinner {
+    animation: patient-form-spin 0.85s linear infinite;
+}
+
+@keyframes patient-form-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 640px) {
+    .patient-form {
+        padding: 18px;
+        border-radius: 12px;
+    }
+
+    .patient-form__grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .patient-form__heading {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .patient-form__icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .patient-form__field input,
+    .patient-form__field select,
+    .patient-form__field textarea {
+        font-size: 16px;
+    }
+
+    .patient-form__actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .patient-form__actions button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .patient-form__spinner {
+        animation: none;
+    }
+
+    .patient-form__field input,
+    .patient-form__field select,
+    .patient-form__field textarea {
+        transition: none;
+    }
+}

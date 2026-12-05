@@ -25,7 +25,7 @@ const navigation = {
         { label: 'Find doctors', path: '/doctors', icon: Stethoscope },
         { label: 'Clinics', path: '/clinics', icon: Building2 },
         { label: 'My appointments', icon: ClipboardList },
-        { label: 'My profile', icon: UserRound },
+        { label: 'My profile', path: '/patient/profile', icon: UserRound },
     ],
     doctor: [
         { label: 'Dashboard', path: '/doctor/dashboard', icon: LayoutDashboard },

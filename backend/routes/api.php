@@ -250,3 +250,30 @@ Route::prefix('v1')
         )->whereNumber('doctor')
          ->name('public.doctors.slots');
     });
+
+// Patient Profile Management APIs.
+Route::prefix('v1/patient')
+    ->middleware([
+        'auth:sanctum',
+        'role:patient',
+        'throttle:60,1',
+    ])
+    ->group(function () {
+
+        Route::get(
+            '/profile',
+            [\App\Http\Controllers\Api\V1\PatientProfileController::class, 'show']
+        )->name('api.v1.patient.profile.show');
+
+        Route::post(
+            '/profile',
+            [\App\Http\Controllers\Api\V1\PatientProfileController::class, 'store']
+        )->middleware('throttle:10,1,patient-profile-create:')
+         ->name('api.v1.patient.profile.store');
+
+        Route::patch(
+            '/profile',
+            [\App\Http\Controllers\Api\V1\PatientProfileController::class, 'update']
+        )->middleware('throttle:20,1,patient-profile-update:')
+         ->name('api.v1.patient.profile.update');
+    });
